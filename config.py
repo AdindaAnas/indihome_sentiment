@@ -1,0 +1,31 @@
+# DATA_PATH = 'data/data_sentimen.xlsx'
+
+# # Split
+# TEST_SIZE = 0.1
+# RANDOM_STATE = 32
+
+# # TF-IDF
+# MAX_FEATURES = None
+
+# # IndoBERT
+# MAX_LEN = 66
+# BATCH_SIZE = 32
+# LR = 1.6168561224994136e-05
+# EPOCHS = 4
+# DROPOUT = 0.2592289787508161
+
+DATA_PATH = 'data/data_sentimen.xlsx'
+
+# Split
+TEST_SIZE = 0.1
+RANDOM_STATE = 32
+
+# TF-IDF
+MAX_FEATURES = None
+
+# IndoBERT
+MAX_LEN = 66
+BATCH_SIZE = 32
+LR = 1.6e-5
+EPOCHS = 4
+DROPOUT = 0.26
