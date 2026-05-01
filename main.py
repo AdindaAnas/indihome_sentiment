@@ -52,27 +52,26 @@ X_resampled, y_resampled = apply_smote(X_train_tfidf, y_train)
 nb_smote = train_naive_bayes(X_resampled, y_resampled)
 pred_nb_smote = evaluate_model(nb_smote, X_test_tfidf, y_test, "NB SMOTE")
 
-# # ================= SVM =================
-# print("\n=== SVM ===")
-# svm_model = train_svm(X_train_tfidf, y_train)
-# pred_svm = evaluate_model(svm_model, X_test_tfidf, y_test, "SVM")
+# ================= SVM =================
+print("\n=== SVM ===")
+svm_model = train_svm(X_train_tfidf, y_train)
+pred_svm = evaluate_model(svm_model, X_test_tfidf, y_test, "SVM")
 
-# # ================= SVM + SMOTE =================
-# print("\n=== SVM + SMOTE ===")
-# svm_smote = train_svm(X_resampled, y_resampled)
-# pred_svm_smote = evaluate_model(svm_smote, X_test_tfidf, y_test, "SVM SMOTE")
+# ================= SVM + SMOTE =================
+print("\n=== SVM + SMOTE ===")
+svm_smote = train_svm(X_resampled, y_resampled)
+pred_svm_smote = evaluate_model(svm_smote, X_test_tfidf, y_test, "SVM SMOTE")
 
-# # ================= SVM BALANCED =================
-# print("\n=== SVM Balanced ===")
-# svm_balanced = train_svm(X_train_tfidf, y_train, class_weight='balanced')
-# pred_svm_balanced = evaluate_model(svm_balanced, X_test_tfidf, y_test, "SVM Balanced")
+# ================= SVM BALANCED =================
+print("\n=== SVM Balanced ===")
+svm_balanced = train_svm(X_train_tfidf, y_train, class_weight='balanced')
+pred_svm_balanced = evaluate_model(svm_balanced, X_test_tfidf, y_test, "SVM Balanced")
 
 # ================= INDOBERT =================
 print("\n=== IndoBERT ===")
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-# generator = torch.Generator(device='cpu')
-# generator.manual_seed(config.RANDOM_STATE)
+
 
 tokenizer = load_tokenizer()
 
@@ -133,26 +132,6 @@ pred_bert_weighted, true_bert_weighted = evaluate(
     title="IndoBERT_Weighted"
 )
 
-# ================= SAVE RESULTS =================
-# print("\nSaving predictions...")
-
-# results = pd.DataFrame({
-#     "text": X_test.values,
-#     "true_label": y_test.values,
-#     "nb": pred_nb,
-#     "nb_smote": pred_nb_smote,
-#     "svm": pred_svm,
-#     "svm_smote": pred_svm_smote,
-#     "svm_balanced": pred_svm_balanced,
-#     "bert": pred_bert,
-#     "bert_weighted": pred_bert_weighted
-# })
-
-# results.to_csv("results_predictions.csv", index=False)
-
-# print("Done! All models executed successfully")
-
-
 # ================= PREDICT FULL DATASET WITH INDOBERT WEIGHTED =================
 print("\n=== Predict Full Dataset (IndoBERT Weighted) ===")
 
@@ -169,6 +148,9 @@ data['pred_label'] = all_preds
 data['pred_sentimen'] = data['pred_label'].map({0: 'Negative', 1: 'Positive'})
 
 data.to_excel("outputs/all_predictions_indobert_weighted.xlsx", index=False)
+
+print("Saving predictions...")
+print("Done! All models executed successfully")
 
 # ================= WORDCLOUD =================
 generate_wordcloud(
